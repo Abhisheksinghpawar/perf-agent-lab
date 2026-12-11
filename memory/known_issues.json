@@ -27,8 +27,8 @@
     "category": "resource",
     "endpoint": null,
     "first_seen": "20261127-122218",
-    "last_seen": "20261127-122218",
-    "seen_count": 1,
+    "last_seen": "20261211-193545",
+    "seen_count": 2,
     "title": "Potential CPU contention between load generator and application"
   },
   "6938843c3d": {
@@ -46,6 +46,14 @@
     "last_seen": "20261011-050408",
     "seen_count": 1,
     "title": "Duplicate Order ID causing 500 errors on POST /order/new"
+  },
+  "ca3597d67a": {
+    "category": "errors",
+    "endpoint": "POST /order/new (confirm)",
+    "first_seen": "20261211-193545",
+    "last_seen": "20261211-193545",
+    "seen_count": 1,
+    "title": "Duplicate Order ID errors on POST /order/new (confirm)"
   },
   "e50a940e45": {
     "category": "errors",
