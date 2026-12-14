@@ -15,6 +15,14 @@
     "seen_count": 8,
     "title": "Duplicate Order ID causing 500 errors on POST /order/new (confirm)"
   },
+  "3378adb652": {
+    "category": "regression",
+    "endpoint": "GET /account (sign-on form)",
+    "first_seen": "20261214-191739",
+    "last_seen": "20261214-191739",
+    "seen_count": 1,
+    "title": "GET /account (sign-on form) is 731% slower than baseline"
+  },
   "3e061b7399": {
     "category": "latency",
     "endpoint": "GET /catalog/viewProduct",
@@ -46,6 +54,14 @@
     "last_seen": "20261011-050408",
     "seen_count": 1,
     "title": "Duplicate Order ID causing 500 errors on POST /order/new"
+  },
+  "7f6134f571": {
+    "category": "regression",
+    "endpoint": "GET /catalog/viewProduct",
+    "first_seen": "20261214-191739",
+    "last_seen": "20261214-191739",
+    "seen_count": 1,
+    "title": "GET /catalog/viewProduct is 668% slower than baseline"
   },
   "ca3597d67a": {
     "category": "errors",
@@ -83,9 +99,9 @@
     "category": "errors",
     "endpoint": "POST /order/new (confirm)",
     "first_seen": "20261010-234546",
-    "last_seen": "20261011-045057",
-    "seen_count": 6,
-    "title": "11 failed request(s) on POST /order/new (confirm)"
+    "last_seen": "20261214-191739",
+    "seen_count": 7,
+    "title": "16 failed request(s) on POST /order/new (confirm)"
   },
   "f1dda8fa4a": {
     "category": "latency",

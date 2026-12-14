@@ -2219,5 +2219,124 @@
     },
     "llm": "openai/gpt-oss-20b",
     "analysis_by": "llm"
+  },
+  {
+    "run_id": "20261214-191739",
+    "finished_at": "2026-12-14T19:21:49+00:00",
+    "verdict": "attention",
+    "duration_s": 250.1,
+    "target": {
+      "name": "JPetStore",
+      "process_label": "Tomcat JVM",
+      "runner": "maven-cargo"
+    },
+    "commit": {
+      "sha": "3c0eff0cb24a74f2966db8d2eb06b9f907d9041c",
+      "short": "3c0eff0c",
+      "subject": "Merge pull request #1239 from mybatis/renovate/mattraks-delete-workflow-runs-digest",
+      "date": "2026-12-13T17:07:54-05:00",
+      "repo": "https://github.com/mybatis/jpetstore-6",
+      "subdir": ""
+    },
+    "smoke": {
+      "passed": true,
+      "requests": 55,
+      "healed": false,
+      "heal_attempts": 0
+    },
+    "load": {
+      "users": 250,
+      "duration_s": 60,
+      "requests": 50263,
+      "rps": 839.9,
+      "error_rate": 0.0003,
+      "p50": 7.1,
+      "p95": 59.1,
+      "p99": 97.8,
+      "failures": 16
+    },
+    "analysis": {
+      "spikes": 0,
+      "error_clusters": 1,
+      "regressions": 4
+    },
+    "logs": {
+      "exception_types": 2,
+      "gc_count": 144,
+      "gc_max_pause_ms": 19.3
+    },
+    "resources": {
+      "cpu_avg": 50.3,
+      "cpu_max": 92.8,
+      "java_cpu_avg": 26.8,
+      "java_rss_max_mb": 388.5,
+      "net_sent_mb": 237.43,
+      "net_recv_mb": 237.36
+    },
+    "findings": [
+      {
+        "title": "16 failed request(s) on POST /order/new (confirm)",
+        "severity": "high"
+      },
+      {
+        "title": "GET /account (sign-on form) is 731% slower than baseline",
+        "severity": "medium"
+      },
+      {
+        "title": "GET /catalog/viewProduct is 668% slower than baseline",
+        "severity": "medium"
+      }
+    ],
+    "top_finding": {
+      "title": "16 failed request(s) on POST /order/new (confirm)",
+      "severity": "high",
+      "category": "errors",
+      "endpoint": "POST /order/new (confirm)",
+      "evidence": [
+        "HTTP 500 x16 between 0.7s and 47.4s",
+        "HsqlException: integrity constraint violation: unique constraint or index violation ; PK_ORDERS table: ORDERS (x16)"
+      ],
+      "suspected_cause": "concurrent requests inserted the same primary key: id generation is probably a non-atomic read-then-increment (race condition)",
+      "code_refs": [
+        {
+          "file": "src/main/java/org/mybatis/jpetstore/service/OrderService.java",
+          "line": 85,
+          "note": "OrderService.insertOrder (throws HsqlException)"
+        },
+        {
+          "file": "src/main/java/org/mybatis/jpetstore/service/OrderService.java",
+          "line": 75,
+          "note": "primary key is generated here - check that it is atomic"
+        }
+      ],
+      "recommendation": "Allocate ids atomically (database sequence / identity column, or a single UPDATE ... RETURNING) and retry once on a key collision."
+    },
+    "improvements": [
+      {
+        "priority": 1,
+        "action": "Allocate ids atomically (database sequence / identity column, or a single UPDATE ... RETURNING) and retry once on a key collision.",
+        "effort": "medium"
+      },
+      {
+        "priority": 2,
+        "action": "Review the recent commits that touch this handler, then re-run to rule out runner noise.",
+        "effort": "medium"
+      },
+      {
+        "priority": 3,
+        "action": "Review the recent commits that touch this handler, then re-run to rule out runner noise.",
+        "effort": "medium"
+      }
+    ],
+    "top_improvement": "Allocate ids atomically (database sequence / identity column, or a single UPDATE ... RETURNING) and retry once on a key collision.",
+    "summary": "3 item(s) need attention; the most important is: 16 failed request(s) on POST /order/new (confirm).",
+    "tokens": {
+      "total": 25828,
+      "skipped_llm_steps": [
+        "heal"
+      ]
+    },
+    "llm": "openai/gpt-oss-20b",
+    "analysis_by": "rules"
   }
 ]

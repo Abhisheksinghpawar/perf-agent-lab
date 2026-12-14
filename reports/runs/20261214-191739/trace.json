@@ -1,0 +1,81 @@
+[
+  {
+    "key": "pull",
+    "title": "Pull latest code",
+    "kind": "code",
+    "status": "ok",
+    "detail": "3c0eff0c Merge pull request #1239 from mybatis/renovate/mattraks-dele",
+    "duration_s": 0.44
+  },
+  {
+    "key": "env",
+    "title": "Build and start the application",
+    "kind": "code",
+    "status": "ok",
+    "detail": "build 21.7s, ready after 13.0s",
+    "duration_s": 34.7
+  },
+  {
+    "key": "sanity",
+    "title": "Sanity (smoke) test",
+    "kind": "code",
+    "status": "ok",
+    "detail": "last known-good script: 55 req, 0 failed, p95 109.0 ms",
+    "duration_s": 20.27
+  },
+  {
+    "key": "heal",
+    "title": "Self-heal the Locust script",
+    "kind": "agent",
+    "status": "skipped",
+    "detail": "smoke test passed - no repair needed",
+    "duration_s": 0
+  },
+  {
+    "key": "load",
+    "title": "Run the load test (250 users, 60 s)",
+    "kind": "code",
+    "status": "ok",
+    "detail": "50263 requests, 59 resource samples",
+    "duration_s": 60.49
+  },
+  {
+    "key": "analyze",
+    "title": "Analyze results",
+    "kind": "code",
+    "status": "ok",
+    "detail": "p95 59.1 ms, 0 spike(s), 1 error cluster(s), verdict attention",
+    "duration_s": 0.14
+  },
+  {
+    "key": "logs",
+    "title": "Inspect application and GC logs",
+    "kind": "code",
+    "status": "ok",
+    "detail": "1829 lines, 2 exception type(s), 144 GC events",
+    "duration_s": 0.02
+  },
+  {
+    "key": "correlate",
+    "title": "Correlate with logs, code and recent commits",
+    "kind": "agent",
+    "status": "ok",
+    "detail": "agent gave no usable answer (LLM request failed with HTTP 400 (tool_use_failed)) - using rule-based analysis",
+    "duration_s": 127.95
+  },
+  {
+    "key": "correlate_rules",
+    "title": "Correlate with logs and code (rule-based)",
+    "kind": "code",
+    "status": "ok",
+    "detail": "3 finding(s)",
+    "duration_s": 0.02
+  },
+  {
+    "key": "report",
+    "title": "Build report and publish",
+    "kind": "code",
+    "status": "ok",
+    "detail": "reports/runs/20261214-191739/report.html"
+  }
+]
