@@ -2535,5 +2535,101 @@
     },
     "llm": "openai/gpt-oss-20b",
     "analysis_by": "llm"
+  },
+  {
+    "run_id": "20261219-091418",
+    "finished_at": "2026-12-19T09:18:03+00:00",
+    "verdict": "attention",
+    "duration_s": 224.8,
+    "target": {
+      "name": "JPetStore",
+      "process_label": "Tomcat JVM",
+      "runner": "maven-cargo"
+    },
+    "commit": {
+      "sha": "5ef567c26210003c52ab1ebf2ee80f02bfcd3641",
+      "short": "5ef567c2",
+      "subject": "Merge pull request #1245 from hazendaz/master",
+      "date": "2026-12-18T17:59:16-05:00",
+      "repo": "https://github.com/mybatis/jpetstore-6",
+      "subdir": ""
+    },
+    "smoke": {
+      "passed": true,
+      "requests": 65,
+      "healed": false,
+      "heal_attempts": 0
+    },
+    "load": {
+      "users": 250,
+      "duration_s": 60,
+      "requests": 52660,
+      "rps": 879.4,
+      "error_rate": 0.0002,
+      "p50": 1.8,
+      "p95": 9.4,
+      "p99": 43.3,
+      "failures": 13
+    },
+    "analysis": {
+      "spikes": 0,
+      "error_clusters": 1,
+      "regressions": 0
+    },
+    "logs": {
+      "exception_types": 2,
+      "gc_count": 141,
+      "gc_max_pause_ms": 23.0
+    },
+    "resources": {
+      "cpu_avg": 36.0,
+      "cpu_max": 79.1,
+      "java_cpu_avg": 19.3,
+      "java_rss_max_mb": 410.3,
+      "net_sent_mb": 249.4,
+      "net_recv_mb": 249.37
+    },
+    "findings": [
+      {
+        "title": "Duplicate Order ID causing 500 errors on POST /order/new (confirm)",
+        "severity": "high"
+      }
+    ],
+    "top_finding": {
+      "title": "Duplicate Order ID causing 500 errors on POST /order/new (confirm)",
+      "severity": "high",
+      "category": "errors",
+      "endpoint": "POST /order/new (confirm)",
+      "evidence": [
+        "13 HsqlException duplicate key violations",
+        "13 HTTP 500 errors"
+      ],
+      "suspected_cause": "Concurrent order ID generation collisions",
+      "code_refs": [
+        {
+          "file": "src/main/java/org/mybatis/jpetstore/service/OrderService.java",
+          "line": 85,
+          "note": "orderMapper.insertOrder(order)"
+        }
+      ],
+      "recommendation": "Switch to a database sequence or UUID for order IDs, add pre\u2011insert uniqueness check, and handle DuplicateKeyException gracefully."
+    },
+    "improvements": [
+      {
+        "priority": 1,
+        "action": "Implement database sequence or UUID for order IDs and add pre\u2011insert uniqueness check",
+        "effort": "medium"
+      }
+    ],
+    "top_improvement": "Implement database sequence or UUID for order IDs and add pre\u2011insert uniqueness check",
+    "summary": "1 item(s) need attention; the most important is: Duplicate Order ID causing 500 errors on POST /order/new (confirm). 2 small latency difference(s) were within run-to-run noise and are not treated as findings.",
+    "tokens": {
+      "total": 30303,
+      "skipped_llm_steps": [
+        "heal"
+      ]
+    },
+    "llm": "openai/gpt-oss-20b",
+    "analysis_by": "llm"
   }
 ]

@@ -11,8 +11,8 @@
     "category": "errors",
     "endpoint": "POST /order/new (confirm)",
     "first_seen": "20261011-045856",
-    "last_seen": "20261217-095145",
-    "seen_count": 10,
+    "last_seen": "20261219-091418",
+    "seen_count": 11,
     "title": "Duplicate Order ID causing 500 errors on POST /order/new (confirm)"
   },
   "3378adb652": {
