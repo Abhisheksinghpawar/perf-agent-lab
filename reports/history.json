@@ -2631,5 +2631,83 @@
     },
     "llm": "openai/gpt-oss-20b",
     "analysis_by": "llm"
+  },
+  {
+    "run_id": "20261221-103613",
+    "finished_at": "2026-12-21T10:39:06+00:00",
+    "verdict": "healthy",
+    "duration_s": 173.2,
+    "target": {
+      "name": "JPetStore",
+      "process_label": "Tomcat JVM",
+      "runner": "maven-cargo"
+    },
+    "commit": {
+      "sha": "09d46b522219b7a6f8c01d1f22951a58b5136597",
+      "short": "09d46b52",
+      "subject": "Merge pull request #1246 from mybatis/renovate/org.seleniumhq.selenium-htmlunit3-driver-4.x",
+      "date": "2026-12-20T15:22:04-05:00",
+      "repo": "https://github.com/mybatis/jpetstore-6",
+      "subdir": ""
+    },
+    "smoke": {
+      "passed": true,
+      "requests": 69,
+      "healed": false,
+      "heal_attempts": 0
+    },
+    "load": {
+      "users": 250,
+      "duration_s": 60,
+      "requests": 52739,
+      "rps": 881.0,
+      "error_rate": 0.0002,
+      "p50": 1.3,
+      "p95": 5.9,
+      "p99": 36.6,
+      "failures": 10
+    },
+    "analysis": {
+      "spikes": 0,
+      "error_clusters": 1,
+      "regressions": 0
+    },
+    "logs": {
+      "exception_types": 2,
+      "gc_count": 146,
+      "gc_max_pause_ms": 11.2
+    },
+    "resources": {
+      "cpu_avg": 31.0,
+      "cpu_max": 78.2,
+      "java_cpu_avg": 16.3,
+      "java_rss_max_mb": 393.9,
+      "net_sent_mb": 250.06,
+      "net_recv_mb": 250.03
+    },
+    "findings": [],
+    "top_finding": null,
+    "improvements": [
+      {
+        "priority": 1,
+        "action": "Add idempotency key or pre\u2011check for existing order IDs in OrderService.insertOrder to prevent duplicate key exceptions and 500 errors",
+        "effort": "medium"
+      },
+      {
+        "priority": 2,
+        "action": "Move the load generator to a separate machine or reduce its CPU share to avoid potential contention with the application server",
+        "effort": "low"
+      }
+    ],
+    "top_improvement": "Add idempotency key or pre\u2011check for existing order IDs in OrderService.insertOrder to prevent duplicate key exceptions and 500 errors",
+    "summary": "The load test ran without new regressions; the only errors observed are the known duplicate order ID failures on POST /order/new (confirm). Latency for all endpoints remains within acceptable bounds, and resource usage shows no CPU saturation or excessive GC pauses.",
+    "tokens": {
+      "total": 20967,
+      "skipped_llm_steps": [
+        "heal"
+      ]
+    },
+    "llm": "openai/gpt-oss-20b",
+    "analysis_by": "llm"
   }
 ]

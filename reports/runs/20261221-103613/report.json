@@ -1,0 +1,657 @@
+{
+  "run_id": "20261221-103613",
+  "finished_at": "2026-12-21T10:39:06+00:00",
+  "duration_s": 173.2,
+  "verdict": "healthy",
+  "commit": {
+    "sha": "09d46b522219b7a6f8c01d1f22951a58b5136597",
+    "short": "09d46b52",
+    "subject": "Merge pull request #1246 from mybatis/renovate/org.seleniumhq.selenium-htmlunit3-driver-4.x",
+    "date": "2026-12-20T15:22:04-05:00",
+    "repo": "https://github.com/mybatis/jpetstore-6",
+    "changed_files": [
+      "pom.xml"
+    ],
+    "subdir": "",
+    "branch": "master"
+  },
+  "target": {
+    "name": "JPetStore",
+    "process_label": "Tomcat JVM",
+    "runner": "maven-cargo"
+  },
+  "smoke": {
+    "passed": true,
+    "requests": 69,
+    "failures": 0,
+    "error_rate": 0.0,
+    "p95_ms": 85.8,
+    "reasons": [],
+    "top_failures": [],
+    "endpoint_count": 14,
+    "locustfile": "/home/runner/work/perf-agent-lab/perf-agent-lab/out/20261221-103613/locust/locustfile.py",
+    "wall_s": 20.2
+  },
+  "heal": null,
+  "analysis": {
+    "overall": {
+      "requests": 52739,
+      "failures": 10,
+      "error_rate": 0.0002,
+      "rps": 881.0,
+      "duration_s": 59.9,
+      "t_start": 1797849415.943,
+      "t_end": 1797849475.8057,
+      "avg": 2.6,
+      "p50": 1.3,
+      "p90": 3.8,
+      "p95": 5.9,
+      "p99": 36.6,
+      "max": 132.4
+    },
+    "endpoints": [
+      {
+        "name": "POST /account/signon",
+        "count": 1042,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 17.41,
+        "avg": 5.2,
+        "p50": 2.3,
+        "p90": 6.5,
+        "p95": 11.2,
+        "p99": 77.1,
+        "max": 132.4,
+        "baseline_p95": 11.9,
+        "delta_pct": -5.9
+      },
+      {
+        "name": "GET /account/signoff",
+        "count": 1042,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 17.41,
+        "avg": 3.4,
+        "p50": 2.2,
+        "p90": 6.8,
+        "p95": 10.2,
+        "p99": 18.2,
+        "max": 36.8,
+        "baseline_p95": 10.8,
+        "delta_pct": -5.6
+      },
+      {
+        "name": "POST /order/new (confirm)",
+        "count": 1042,
+        "failures": 10,
+        "error_rate": 0.0096,
+        "rps": 17.41,
+        "avg": 3.1,
+        "p50": 2.0,
+        "p90": 4.8,
+        "p95": 6.7,
+        "p99": 21.2,
+        "max": 89.4,
+        "baseline_p95": 8.2,
+        "delta_pct": -18.3
+      },
+      {
+        "name": "GET /cart",
+        "count": 2170,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 36.25,
+        "avg": 2.3,
+        "p50": 1.3,
+        "p90": 3.9,
+        "p95": 6.0,
+        "p99": 21.6,
+        "max": 50.2,
+        "baseline_p95": 6.9,
+        "delta_pct": -13.0
+      },
+      {
+        "name": "GET /catalog/viewProduct",
+        "count": 9486,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 158.46,
+        "avg": 2.7,
+        "p50": 1.3,
+        "p90": 3.8,
+        "p95": 5.9,
+        "p99": 41.7,
+        "max": 70.5,
+        "baseline_p95": 7.2,
+        "delta_pct": -18.1
+      },
+      {
+        "name": "GET /catalog/viewItem",
+        "count": 9486,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 158.46,
+        "avg": 2.5,
+        "p50": 1.3,
+        "p90": 3.7,
+        "p95": 5.7,
+        "p99": 34.9,
+        "max": 62.6,
+        "baseline_p95": 7.0,
+        "delta_pct": -18.6
+      },
+      {
+        "name": "GET /cart/addItem",
+        "count": 3212,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 53.66,
+        "avg": 2.4,
+        "p50": 1.5,
+        "p90": 4.0,
+        "p95": 5.7,
+        "p99": 26.1,
+        "max": 52.8,
+        "baseline_p95": 7.0,
+        "delta_pct": -18.6
+      },
+      {
+        "name": "GET /catalog/viewCategory",
+        "count": 9486,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 158.46,
+        "avg": 2.5,
+        "p50": 1.1,
+        "p90": 3.4,
+        "p95": 5.4,
+        "p99": 37.8,
+        "max": 93.7,
+        "baseline_p95": 6.6,
+        "delta_pct": -18.2
+      },
+      {
+        "name": "GET /catalog/searchProducts",
+        "count": 2118,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 35.38,
+        "avg": 2.7,
+        "p50": 1.1,
+        "p90": 3.5,
+        "p95": 5.3,
+        "p99": 40.3,
+        "max": 99.8,
+        "baseline_p95": 7.5,
+        "delta_pct": -29.3
+      },
+      {
+        "name": "GET /catalog",
+        "count": 9487,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 158.48,
+        "avg": 2.5,
+        "p50": 1.1,
+        "p90": 3.3,
+        "p95": 5.3,
+        "p99": 40.2,
+        "max": 110.1,
+        "baseline_p95": 6.2,
+        "delta_pct": -14.5
+      },
+      {
+        "name": "GET /account (sign-on form)",
+        "count": 1042,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 17.41,
+        "avg": 2.6,
+        "p50": 1.1,
+        "p90": 3.1,
+        "p95": 5.3,
+        "p99": 43.8,
+        "max": 87.4,
+        "baseline_p95": 6.5,
+        "delta_pct": -18.5
+      },
+      {
+        "name": "GET /cart/checkout",
+        "count": 1042,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 17.41,
+        "avg": 1.9,
+        "p50": 1.3,
+        "p90": 3.6,
+        "p95": 5.3,
+        "p99": 10.5,
+        "max": 25.1,
+        "baseline_p95": 6.3,
+        "delta_pct": -15.9
+      },
+      {
+        "name": "POST /order/new (billing)",
+        "count": 1042,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 17.41,
+        "avg": 2.0,
+        "p50": 1.4,
+        "p90": 3.7,
+        "p95": 5.2,
+        "p99": 10.8,
+        "max": 23.7,
+        "baseline_p95": 6.7,
+        "delta_pct": -22.4
+      },
+      {
+        "name": "GET /order/new",
+        "count": 1042,
+        "failures": 0,
+        "error_rate": 0.0,
+        "rps": 17.41,
+        "avg": 1.8,
+        "p50": 1.1,
+        "p90": 3.4,
+        "p95": 5.0,
+        "p99": 10.8,
+        "max": 24.6,
+        "baseline_p95": 5.9,
+        "delta_pct": -15.3
+      }
+    ],
+    "timeline": [
+      {
+        "t": 0.0,
+        "rps": 632.4,
+        "p50": 7.3,
+        "p95": 51.2,
+        "errors": 7,
+        "n": 3162
+      },
+      {
+        "t": 5.0,
+        "rps": 942.8,
+        "p50": 2.6,
+        "p95": 8.2,
+        "errors": 0,
+        "n": 4714
+      },
+      {
+        "t": 10.0,
+        "rps": 928.6,
+        "p50": 1.6,
+        "p95": 4.9,
+        "errors": 1,
+        "n": 4643
+      },
+      {
+        "t": 15.0,
+        "rps": 905.0,
+        "p50": 1.2,
+        "p95": 4.0,
+        "errors": 0,
+        "n": 4525
+      },
+      {
+        "t": 20.0,
+        "rps": 900.2,
+        "p50": 1.3,
+        "p95": 3.8,
+        "errors": 0,
+        "n": 4501
+      },
+      {
+        "t": 25.0,
+        "rps": 899.0,
+        "p50": 1.3,
+        "p95": 3.7,
+        "errors": 0,
+        "n": 4495
+      },
+      {
+        "t": 30.0,
+        "rps": 906.4,
+        "p50": 1.1,
+        "p95": 3.1,
+        "errors": 2,
+        "n": 4532
+      },
+      {
+        "t": 35.0,
+        "rps": 904.8,
+        "p50": 1.1,
+        "p95": 3.3,
+        "errors": 0,
+        "n": 4524
+      },
+      {
+        "t": 40.0,
+        "rps": 885.6,
+        "p50": 1.0,
+        "p95": 3.3,
+        "errors": 0,
+        "n": 4428
+      },
+      {
+        "t": 45.0,
+        "rps": 878.8,
+        "p50": 1.0,
+        "p95": 2.7,
+        "errors": 0,
+        "n": 4394
+      },
+      {
+        "t": 50.0,
+        "rps": 912.8,
+        "p50": 1.1,
+        "p95": 3.4,
+        "errors": 0,
+        "n": 4564
+      },
+      {
+        "t": 55.0,
+        "rps": 851.4,
+        "p50": 0.9,
+        "p95": 2.5,
+        "errors": 0,
+        "n": 4257
+      }
+    ],
+    "spikes": [],
+    "error_clusters": [
+      {
+        "endpoint": "POST /order/new (confirm)",
+        "status": "500",
+        "error": "HTTP 500",
+        "count": 10,
+        "first_rel": 0.3,
+        "last_rel": 32.5
+      }
+    ],
+    "resources": {
+      "cpu_avg": 31.0,
+      "cpu_max": 78.2,
+      "cpu_saturated_s": 0,
+      "java_cpu_avg": 16.3,
+      "java_cpu_max": 58.7,
+      "locust_cpu_avg": 29.3,
+      "mem_pct_max": 12.2,
+      "java_rss_start_mb": 316.8,
+      "java_rss_end_mb": 391.7,
+      "java_rss_max_mb": 393.9,
+      "java_rss_growth_mb_per_min": 77.2,
+      "net_sent_mb": 250.06,
+      "net_recv_mb": 250.03,
+      "cpu_count": null,
+      "load_generator_shares_host": true
+    },
+    "resource_timeline": [
+      {
+        "t": 0.0,
+        "cpu": 57.4,
+        "java_cpu": 42.8,
+        "rss_mb": 342.9,
+        "locust_cpu": 47.3,
+        "net_kbs": 5942.2
+      },
+      {
+        "t": 5.0,
+        "cpu": 59.1,
+        "java_cpu": 41.5,
+        "rss_mb": 367.6,
+        "locust_cpu": 58.2,
+        "net_kbs": 9071.8
+      },
+      {
+        "t": 10.0,
+        "cpu": 40.3,
+        "java_cpu": 24.3,
+        "rss_mb": 379.4,
+        "locust_cpu": 39.3,
+        "net_kbs": 9168.0
+      },
+      {
+        "t": 15.0,
+        "cpu": 27.0,
+        "java_cpu": 12.2,
+        "rss_mb": 391.7,
+        "locust_cpu": 25.8,
+        "net_kbs": 8905.0
+      },
+      {
+        "t": 20.0,
+        "cpu": 28.0,
+        "java_cpu": 13.5,
+        "rss_mb": 387.9,
+        "locust_cpu": 27.5,
+        "net_kbs": 8892.2
+      },
+      {
+        "t": 25.0,
+        "cpu": 27.2,
+        "java_cpu": 11.6,
+        "rss_mb": 387.6,
+        "locust_cpu": 25.4,
+        "net_kbs": 8903.8
+      },
+      {
+        "t": 30.0,
+        "cpu": 24.8,
+        "java_cpu": 10.5,
+        "rss_mb": 390.1,
+        "locust_cpu": 24.2,
+        "net_kbs": 9132.0
+      },
+      {
+        "t": 35.0,
+        "cpu": 23.7,
+        "java_cpu": 9.9,
+        "rss_mb": 391.2,
+        "locust_cpu": 23.0,
+        "net_kbs": 9015.4
+      },
+      {
+        "t": 40.0,
+        "cpu": 21.6,
+        "java_cpu": 7.8,
+        "rss_mb": 391.3,
+        "locust_cpu": 20.6,
+        "net_kbs": 8743.3
+      },
+      {
+        "t": 45.0,
+        "cpu": 20.8,
+        "java_cpu": 7.2,
+        "rss_mb": 391.3,
+        "locust_cpu": 20.0,
+        "net_kbs": 8902.4
+      },
+      {
+        "t": 50.0,
+        "cpu": 20.2,
+        "java_cpu": 6.8,
+        "rss_mb": 391.4,
+        "locust_cpu": 19.6,
+        "net_kbs": 8772.2
+      },
+      {
+        "t": 55.0,
+        "cpu": 19.5,
+        "java_cpu": 6.2,
+        "rss_mb": 391.6,
+        "locust_cpu": 18.8,
+        "net_kbs": 8751.4
+      }
+    ],
+    "regressions": [],
+    "variance": [],
+    "improvements": [],
+    "verdict": "healthy",
+    "reasons": []
+  },
+  "logs": {
+    "log_lines": 1278,
+    "levels": {
+      "SEVERE": 12
+    },
+    "exceptions": [
+      {
+        "type": "HsqlException",
+        "message": "integrity constraint violation: unique constraint or index violation ; PK_ORDERS table: ORDERS",
+        "count": 10,
+        "app_frames": [
+          {
+            "file": "src/main/java/org/mybatis/jpetstore/service/OrderService.java",
+            "line": 85,
+            "method": "OrderService.insertOrder"
+          },
+          {
+            "file": "src/main/java/org/mybatis/jpetstore/web/controllers/OrderController.java",
+            "line": 148,
+            "method": "OrderController.newOrder"
+          }
+        ],
+        "where": "OrderService.insertOrder (OrderService.java:85)",
+        "context": [
+          "Error updating database.  Cause: java.sql.SQLIntegrityConstraintViolationException: integrity constraint violation: unique constraint or index violation ; PK_ORDERS table: ORDERS",
+          "The error may exist in org/mybatis/jpetstore/mapper/OrderMapper.xml",
+          "SQL: INSERT INTO ORDERS (ORDERID, USERID, ORDERDATE, SHIPADDR1, SHIPADDR2, SHIPCITY, SHIPSTATE,       SHIPZIP, SHIPCOUNTRY, BILLADDR1, BILLADDR2, BILLCITY, BILLSTATE, BILLZIP, BILL"
+        ]
+      },
+      {
+        "type": "ConnectException",
+        "message": "Connection refused",
+        "count": 1,
+        "app_frames": [],
+        "where": "",
+        "context": []
+      }
+    ],
+    "warnings": [
+      "Servlet.service() for servlet [dispatcher] in context with path [/jpetstore] threw exception [Request processing failed; nested exception is (x10)",
+      "Could not contact [localhost:8205] (base port [8205] and offset [0]). Tomcat may not be running.",
+      "Error stopping Catalina"
+    ],
+    "gc": {
+      "count": 146,
+      "total_pause_ms": 332.8,
+      "max_pause_ms": 11.2,
+      "full_gc": 0,
+      "heap_after_max_mb": 45
+    }
+  },
+  "findings": [],
+  "improvements": [
+    {
+      "priority": 1,
+      "action": "Add idempotency key or pre\u2011check for existing order IDs in OrderService.insertOrder to prevent duplicate key exceptions and 500 errors",
+      "expected_impact": "Eliminates 0.96% error rate on order confirmation, improving reliability and user experience",
+      "effort": "medium"
+    },
+    {
+      "priority": 2,
+      "action": "Move the load generator to a separate machine or reduce its CPU share to avoid potential contention with the application server",
+      "expected_impact": "Stabilizes CPU usage and reduces risk of performance variance due to shared resources",
+      "effort": "low"
+    }
+  ],
+  "summary": "The load test ran without new regressions; the only errors observed are the known duplicate order ID failures on POST /order/new (confirm). Latency for all endpoints remains within acceptable bounds, and resource usage shows no CPU saturation or excessive GC pauses.",
+  "load": {
+    "users": 250,
+    "duration_s": 60
+  },
+  "analysis_by": "llm",
+  "llm_mode": "openai/gpt-oss-20b",
+  "tokens": {
+    "total": 20967,
+    "by_step": {
+      "correlate": {
+        "prompt": 16651,
+        "completion": 4316,
+        "calls": 6
+      }
+    },
+    "skipped": [
+      {
+        "step": "heal",
+        "reason": "smoke test passed, no repair needed",
+        "est_tokens_saved": 21860
+      }
+    ]
+  },
+  "trace": [
+    {
+      "key": "pull",
+      "title": "Pull latest code",
+      "kind": "code",
+      "status": "ok",
+      "detail": "09d46b52 Merge pull request #1246 from mybatis/renovate/org.seleniumh",
+      "duration_s": 0.54
+    },
+    {
+      "key": "env",
+      "title": "Build and start the application",
+      "kind": "code",
+      "status": "ok",
+      "detail": "build 12.1s, ready after 9.0s",
+      "duration_s": 21.16
+    },
+    {
+      "key": "sanity",
+      "title": "Sanity (smoke) test",
+      "kind": "code",
+      "status": "ok",
+      "detail": "last known-good script: 69 req, 0 failed, p95 85.8 ms",
+      "duration_s": 20.25
+    },
+    {
+      "key": "heal",
+      "title": "Self-heal the Locust script",
+      "kind": "agent",
+      "status": "skipped",
+      "detail": "smoke test passed - no repair needed",
+      "duration_s": 0
+    },
+    {
+      "key": "load",
+      "title": "Run the load test (250 users, 60 s)",
+      "kind": "code",
+      "status": "ok",
+      "detail": "52739 requests, 59 resource samples",
+      "duration_s": 60.33
+    },
+    {
+      "key": "analyze",
+      "title": "Analyze results",
+      "kind": "code",
+      "status": "ok",
+      "detail": "p95 5.9 ms, 0 spike(s), 1 error cluster(s), verdict healthy",
+      "duration_s": 0.1
+    },
+    {
+      "key": "logs",
+      "title": "Inspect application and GC logs",
+      "kind": "code",
+      "status": "ok",
+      "detail": "1278 lines, 2 exception type(s), 146 GC events",
+      "duration_s": 0.02
+    },
+    {
+      "key": "correlate",
+      "title": "Correlate with logs, code and recent commits",
+      "kind": "agent",
+      "status": "ok",
+      "detail": "LLM agent with code/log tools",
+      "duration_s": 64.62
+    },
+    {
+      "key": "report",
+      "title": "Build report and publish",
+      "kind": "code",
+      "status": "ok",
+      "detail": "reports/runs/20261221-103613/report.html"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[2026-12-21 10:36:55,929] runnervmee2he/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 10:36:55,930] runnervmee2he/INFO/locust.main: Run time limit set to 60 seconds
+[2026-12-21 10:36:55,930] runnervmee2he/INFO/locust.runners: Ramping to 250 users at a rate of 50.00 per second
+[2026-12-21 10:36:59,939] runnervmee2he/INFO/locust.runners: All users spawned: {"Shopper": 250} (250 total users)
+[2026-12-21 10:37:55,805] runnervmee2he/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 10:37:55,840] runnervmee2he/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /account (sign-on form)                                                     1042     0(0.00%) |      2       0      87      1 |   17.40        0.00
+GET      GET /account/signoff                                                            1042     0(0.00%) |      3       0      36      2 |   17.40        0.00
+GET      GET /cart                                                                       2170     0(0.00%) |      2       0      50      1 |   36.24        0.00
+GET      GET /cart/addItem                                                               3212     0(0.00%) |      2       0      52      1 |   53.65        0.00
+GET      GET /cart/checkout                                                              1042     0(0.00%) |      1       0      25      1 |   17.40        0.00
+GET      GET /catalog                                                                    9487     0(0.00%) |      2       0     110      1 |  158.45        0.00
+GET      GET /catalog/searchProducts                                                     2118     0(0.00%) |      2       0      99      1 |   35.37        0.00
+GET      GET /catalog/viewCategory                                                       9486     0(0.00%) |      2       0      93      1 |  158.43        0.00
+GET      GET /catalog/viewItem                                                           9486     0(0.00%) |      2       0      62      1 |  158.43        0.00
+GET      GET /catalog/viewProduct                                                        9486     0(0.00%) |      2       0      70      1 |  158.43        0.00
+GET      GET /order/new                                                                  1042     0(0.00%) |      1       0      24      1 |   17.40        0.00
+POST     POST /account/signon                                                            1042     0(0.00%) |      5       0     132      2 |   17.40        0.00
+POST     POST /order/new (billing)                                                       1042     0(0.00%) |      1       0      23      1 |   17.40        0.00
+POST     POST /order/new (confirm)                                                       1042    10(0.96%) |      3       0      89      2 |   17.40        0.17
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     52739    10(0.02%) |      2       0     132      1 |  880.83        0.17
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /account (sign-on form)                                                             1      2      2      2      3      5     30     45     67     87     87   1042
+GET      GET /account/signoff                                                                    2      3      4      5      7     10     15     18     36     36     36   1042
+GET      GET /cart                                                                               1      2      2      3      4      6     14     22     31     50     50   2170
+GET      GET /cart/addItem                                                                       1      2      2      3      4      6     14     26     43     52     52   3212
+GET      GET /cart/checkout                                                                      1      2      2      2      4      5      9     11     19     25     25   1042
+GET      GET /catalog                                                                            1      1      2      2      3      5     26     40     88    110    110   9487
+GET      GET /catalog/searchProducts                                                             1      2      2      2      4      5     27     40     88     99     99   2118
+GET      GET /catalog/viewCategory                                                               1      2      2      2      3      5     26     38     62     93     93   9486
+GET      GET /catalog/viewItem                                                                   1      2      2      2      4      6     24     35     48     62     62   9486
+GET      GET /catalog/viewProduct                                                                1      2      2      2      4      6     29     42     61     70     70   9486
+GET      GET /order/new                                                                          1      2      2      2      3      5      8     11     19     24     24   1042
+POST     POST /account/signon                                                                    2      3      4      4      7     11     67     77     96    130    130   1042
+POST     POST /order/new (billing)                                                               1      2      2      2      4      5      8     11     22     23     23   1042
+POST     POST /order/new (confirm)                                                               2      2      3      3      5      7     14     22     75     89     89   1042
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              1      2      2      2      4      6     23     37     68     98    130  52739
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+10                 POST POST /order/new (confirm): HTTP 500                                                            
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
